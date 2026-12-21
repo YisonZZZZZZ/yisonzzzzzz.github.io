@@ -71,7 +71,7 @@ self.addEventListener("fetch", (e) => {
     u = new URL(req.url);
   if (
     req.headers?.has("x-xi-download") ||
-    (u.pathname !== "/" &&
+    (u.pathname !== "/" && u.pathname !== "/pro/" &&
       !/^\/(?:assets\/|coaches\/|portraits\/|legends\/|crests\/|grounds\/|match-art\/|weeks\/|ground-credits(?:\.html)?$|(?:players|traits|offline-index)\.json$|manifest\.webmanifest$|icon\.(?:png|svg)$|stadium\.jpg$|(?:cheer|stands)\.mp3$)/.test(
         u.pathname,
       )) ||
