@@ -1,4 +1,4 @@
-// r34: retain installed art, never put API, auth or redirects in the game cache.
+// r35: retain installed art, never put API, auth or redirects in the game cache.
 const cacheName = "first-xi-v1";
 const ok = (url, r) => {
   if (!r?.ok || r.redirected || r.status === 206 || r.headers.get("cache-control")?.includes("no-store")) return false;
