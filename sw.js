@@ -1,6 +1,7 @@
+// r34: retain installed art, never put API, auth or redirects in the game cache.
 const cacheName = "first-xi-v1";
 const ok = (url, r) => {
-  if (!r?.ok || r.status === 206) return false;
+  if (!r?.ok || r.redirected || r.status === 206 || r.headers.get("cache-control")?.includes("no-store")) return false;
   const mime = r.headers.get("content-type") || "";
   if (/\.(webp|png|jpg|svg)$/.test(url.pathname))
     return mime.startsWith("image/");
@@ -18,7 +19,7 @@ self.addEventListener("install", (e) =>
       try {
         const c = await caches.open(cacheName);
         const page = await fetch("/");
-        if (!page.ok) return;
+        if (!page.ok || page.redirected || !page.headers.get("content-type")?.includes("text/html")) return;
         const html = await page.clone().text();
         const urls = Array.from(
           html.matchAll(/(?:href|src)="(\/assets\/[^"]+\.(?:js|css))"/g),
@@ -70,7 +71,7 @@ self.addEventListener("fetch", (e) => {
   const req = e.request,
     u = new URL(req.url);
   if (
-    req.headers?.has("x-xi-download") ||
+    req.headers?.has("x-xi-download") || req.headers.has("authorization") || u.pathname.startsWith("/api/") ||
     (u.pathname !== "/" && u.pathname !== "/pro/" &&
       !/^\/(?:assets\/|coaches\/|portraits\/|legends\/|crests\/|grounds\/|match-art\/|weeks\/|ground-credits(?:\.html)?$|(?:players|traits|offline-index)\.json$|manifest\.webmanifest$|icon\.(?:png|svg)$|stadium\.jpg$|(?:cheer|stands)\.mp3$)/.test(
         u.pathname,
