@@ -1,4 +1,4 @@
-// r35: retain installed art, never put API, auth or redirects in the game cache.
+// R37 owner recovery: network-first app shell; retain offline artwork and never alter save data.
 const cacheName = "first-xi-v1";
 const ok = (url, r) => {
   if (!r?.ok || r.redirected || r.status === 206 || r.headers.get("cache-control")?.includes("no-store")) return false;
@@ -18,7 +18,7 @@ self.addEventListener("install", (e) =>
       await self.skipWaiting();
       try {
         const c = await caches.open(cacheName);
-        const page = await fetch("/");
+        const page = await fetch("/", {cache: "reload"});
         if (!page.ok || page.redirected || !page.headers.get("content-type")?.includes("text/html")) return;
         const html = await page.clone().text();
         const urls = Array.from(
@@ -82,6 +82,25 @@ self.addEventListener("fetch", (e) => {
     return;
   e.respondWith(
     (async () => {
+      // A previously downloaded app shell is mutable, even if it has a verified
+      // offline hash. Do not let an old offline manifest pin the live client.
+      // On a real network failure only, preserve the already stored shell.
+      if (req.mode === "navigate" && u.pathname === "/") {
+        let cache;
+        try { cache = await caches.open(cacheName); } catch {}
+        try {
+          const fresh = await fetch(req, {cache:"reload"});
+          if (ok(u,fresh) && fresh.headers.get("content-type")?.includes("text/html")) {
+            if(cache) try {await cache.put("/",fresh.clone())} catch {}
+            return fresh;
+          }
+          const fallback=await cache?.match("/");
+          return ok(u,fallback)?fallback:fresh;
+        } catch {
+          const fallback=await cache?.match("/");
+          return ok(u,fallback)?fallback:Response.error();
+        }
+      }
       let c, old;
       const retry = u.searchParams.has("xi_try");
       const canonical = new URL(u);
