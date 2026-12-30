@@ -1,0 +1,6 @@
+// Kenney UI Audio (CC0). Two quiet, original UI clicks; never adds match BGM.
+const source={nav:'/assets/kenney-ui-click-r397.wav',confirm:'/assets/kenney-ui-confirm-r397.wav'};
+const clips=new Map();let last=0;
+function play(which){if(document.hidden||performance.now()-last<90)return;let volume=.62;try{if(localStorage.getItem('xi.sound')==='off')return;const value=localStorage.getItem('xi.sound.volume');if(value!==null&&Number.isFinite(+value))volume=Math.min(100,Math.max(0,+value))/100;}catch{};if(!volume)return;last=performance.now();try{let a=clips.get(which);if(!a){a=new Audio(source[which]);a.preload='none';clips.set(which,a)}a.volume=.22*volume*volume;a.currentTime=0;void a.play().catch(()=>{})}catch{}}
+document.addEventListener('click',event=>{const el=event.target instanceof Element?event.target.closest('button'):null;if(!el||el.disabled||el.getAttribute('aria-disabled')==='true')return;if(el.matches('.mode-start'))play('confirm');else if(el.matches('main>nav button,.fixture-back'))play('nav')},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)for(const a of clips.values())a.pause()});

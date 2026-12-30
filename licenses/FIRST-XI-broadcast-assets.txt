@@ -1,0 +1,6 @@
+FIRST XI visual layer, broadcast-v1
+Noto Sans SC UI subset, Google Fonts, SIL OFL 1.1; https://github.com/google/fonts/tree/main/ofl/notosanssc
+Barlow Condensed existing sports typography, SIL OFL 1.1; https://github.com/google/fonts/tree/main/ofl/barlowcondensed
+Kenney UI Audio click2.wav and click3.wav, CC0 1.0; https://github.com/Calinou/kenney-ui-audio
+Poly Haven grass_ground diffuse JPG reduced to grayscale 384px WebP for field microtexture, CC0 1.0; https://polyhaven.com/a/grass_ground and https://polyhaven.com/en/license
+No match BGM added. Existing gameplay JS and backend are unchanged.
