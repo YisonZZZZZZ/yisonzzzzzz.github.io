@@ -1,0 +1,38 @@
+/* FIRST XI | stadium broadcast art layer. No changes to layout or controls. */
+@font-face{font-family:"Noto Sans SC UI";src:url("/assets/noto-sans-sc-ui-r397.woff2") format("woff2");font-style:normal;font-weight:400 800;font-display:swap}
+:root{--xi-ink:#07111b;--xi-panel:#0b1928;--xi-hair:#335466;--xi-silver:#d7e4ee;--xi-gold:#f8d48a}
+body{font-family:"Noto Sans SC UI",-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif;background:radial-gradient(ellipse at 50% 0%,#173a4e 0%,#0d2031 31%,#08131e 62%,#060e17 96%)!important}
+button,input,select{font-family:inherit}button:active:not(:disabled){filter:brightness(1.12)}
+/* Editorial typography and visual hierarchy on the existing card artwork. */
+.hero{isolation:isolate;box-shadow:inset 0 -25px 30px -25px #071320,inset 0 1px #83b9d336}
+.hero h1,.centre-title h2,.fixture-nav h2,.full-time h2{font-weight:800;letter-spacing:-.035em;text-shadow:0 2px 8px #0007}
+.hero:after{background:linear-gradient(180deg,#0c243333 0%,transparent 23%,transparent 70%,#071421b0 100%);pointer-events:none}
+.mode-option{box-shadow:0 5px 16px #02080e5c,inset 0 1px 0 #ccedff17;border-color:color-mix(in srgb,var(--tint,#74b6c9) 33%,#1d3546)!important}
+.mode-toggle{box-shadow:inset 0 1px 0 #e8f7ff25,inset 0 -1px #c2e2eb12}
+.mode-title b{font-weight:800;letter-spacing:-.025em;color:#f2f7ff}
+.mode-tally strong{font-family:"Barlow Condensed","Noto Sans SC UI",sans-serif;font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:.025em}
+.mode-info{background:linear-gradient(140deg,#142b3d,#0a1725)!important}
+.mode-start{background:linear-gradient(100deg,color-mix(in srgb,var(--tint,#f8d48a) 90%,#f9f3da),var(--tint,#f8d48a),color-mix(in srgb,var(--tint,#f8d48a) 88%,#c2a97f));box-shadow:inset 0 1px #fff9,inset 0 -2px #06172725,0 3px 7px #0309106b;font-weight:800;letter-spacing:.015em}
+.mode-start:active,.xi-prepare-cta:active{filter:brightness(1.09);transform:translateY(1px)}
+/* Stadium turf: original CC0 scanned surface used only as fine luminance grain.
+   Existing pitch lines, player positions, touch hitboxes and dimensions are untouched. */
+.pitch{background-color:#176344;background-image:repeating-linear-gradient(180deg,#277653dc 0 9.09%,#1e674bdd 9.09% 18.18%),url("/assets/turf-grain-r397.webp");background-size:auto,180px 180px;background-blend-mode:normal,normal;box-shadow:inset 0 0 32px #062a249c,0 3px 12px #02070c70;border-color:#9ac8a27c}
+.pitch.formation .slot{filter:drop-shadow(0 3px 3px #031a1b70)}
+.pitch.formation .slot>b,.pitch.formation .slot>small{background:linear-gradient(180deg,#14263a,#091726);color:#e8f3fc;text-shadow:0 1px 3px #000a}
+.pitch.formation .slot.moving{filter:drop-shadow(0 4px 7px #07111bc0)}
+/* Team-versus-team and live broadcast panels. */
+.fixture-nav{background:linear-gradient(100deg,#0e2436,#0a1420)!important;border-bottom-color:#5c8b9e64}
+.kick-panel{box-shadow:0 9px 25px #01080d50,inset 0 1px #bee3ef17;border-color:#41647680!important}
+.xi-prepare-cta{box-shadow:inset 0 1px #fff8,inset 0 -3px #b9772527,0 4px 10px #02070c60}
+.match-strip{border-color:#56849b66!important;box-shadow:inset 0 1px #fff2,0 5px 18px #02080e55}
+.scoreboard{font-family:"Barlow Condensed","Noto Sans SC UI",sans-serif!important;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.025em;text-shadow:0 2px 6px #0009}
+.scoreboard small{font-family:"Noto Sans SC UI",-apple-system,sans-serif!important;font-weight:600;letter-spacing:0}
+.sheet{background:linear-gradient(155deg,#122c40,#0b1928 35%,#081521 100%);box-shadow:0 -10px 42px #02070ca0;border-color:#4d748a95}
+.sheet.live-plan .pitch{box-shadow:inset 0 0 25px #032f2695}
+.full-time{border-top:1px solid #4164777a;background:radial-gradient(ellipse at top,#1e354a78,transparent 80%)}
+main>nav{background:linear-gradient(180deg,#132d42,#091724)!important;border-top:1px solid #40617775;box-shadow:0 -4px 16px #050b15b0}
+@media(prefers-reduced-motion:reduce){.mode-start,.xi-prepare-cta{transition:none}}
+.xi-stage{border-radius:12px;box-shadow:0 8px 22px #02070d70;overflow:hidden}.page3 .match-dock{background:linear-gradient(170deg,#18364b,#091724 74%);border-top-color:#6794ab8a;box-shadow:0 -7px 22px #030910b0}.page3 .match-dock .playbar button:not(.skip-control){box-shadow:inset 0 1px #d9edf519,0 2px 5px #02081266}.scoreboard>div{font-variant-numeric:tabular-nums;letter-spacing:0}.full-time h2{color:#e9f3fc}.summary .full-time .primary{box-shadow:inset 0 1px #fff8,0 4px 7px #02070c50}
+
+/* Match surface stays seamless if match content is shorter than viewport. */
+html:has(.match-dock),body:has(.match-dock){background:#0d141f!important}
